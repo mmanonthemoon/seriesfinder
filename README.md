@@ -1,5 +1,23 @@
 # SeriesFinder
 
+## Türkiye'de otomatik film ve dizi kaynağı arama
+
+**SeriesFinder TR** Nuvio'nun aramasına film ve dizi sonuçları ekleyen bir HTTP eklentisidir. Bir film veya bölüm seçildiğinde Google sonuçlarını Türkiye ve Türkçe ayarlarıyla arar. Başlıkla eşleşen izleme sayfalarını listeler. Doğrudan video URL'si bulunursa Nuvio'da oynatma seçeneği, diğer durumlarda izleme sayfasını açan bir bağlantı sunar. Sonuçların ücretsiz erişimi ve bölge koşulları sağlayıcıya bağlıdır.
+
+Node.js 22 veya üstü ve [Serper](https://serper.dev/) API anahtarı gerekir. Anahtarı sunucuda `SERPER_API_KEY` ortam değişkeni olarak ayarladıktan sonra eklentiyi başlat.
+
+```sh
+node addon/server.js
+```
+
+Manifest yerelde `http://localhost:3000/manifest.json` adresinde açılır. Nuvio'da **Ayarlar → İçerik ve Keşif → Addons** bölümüne cihazın erişebildiği manifest adresini ekle. Telefon veya TV için eklentiyi HTTPS üzerinden yayınla. [Nuvio eklenti protokolü](https://nuvio.tv/docs/addon-protocol)
+
+Film ve dizi araması Cinemeta kataloğunu, izleme kaynakları Serper üzerinden Google sonuçlarını kullanır. Başlık, sezon ve bölüm eşleşmesi bulunmayan sonuçlar listelenmez.
+
+## İlk sağlayıcı
+
+Kök dizindeki `manifest.json` ve aşağıdaki kurulum adımları ilk, sabit örnek sağlayıcıya aittir.
+
 SeriesFinder, Nuvio için bir dizi yayını eklenti deposudur. Sağlayıcı, Nuvio'nun gönderdiği TMDB veya IMDb kimliğini sezon ve bölüm numarasıyla birlikte eşleştirir ve doğrudan video bağlantısını döndürür.
 
 ## Nuvio'ya ekleme

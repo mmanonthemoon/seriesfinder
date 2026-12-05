@@ -1,0 +1,26 @@
+{
+  "id": "com.seriesfinder.tr",
+  "version": "0.2.0",
+  "name": "SeriesFinder TR",
+  "description": "Film ve dizi bölümleri için Türkiye ayarlı Google izleme sonuçları.",
+  "types": ["movie", "series"],
+  "resources": [
+    "catalog",
+    { "name": "meta", "types": ["movie", "series"], "idPrefixes": ["tt"] },
+    { "name": "stream", "types": ["movie", "series"], "idPrefixes": ["tt"] }
+  ],
+  "catalogs": [
+    {
+      "id": "seriesfinder-tr",
+      "type": "movie",
+      "name": "SeriesFinder Filmler",
+      "extra": [{ "name": "search", "isRequired": true }]
+    },
+    {
+      "id": "seriesfinder-tr",
+      "type": "series",
+      "name": "SeriesFinder Diziler",
+      "extra": [{ "name": "search", "isRequired": true }]
+    }
+  ]
+}
