@@ -1,0 +1,19 @@
+{
+  "name": "SeriesFinder",
+  "description": "Nuvio için dizi yayın sağlayıcıları.",
+  "version": "0.1.0",
+  "scrapers": [
+    {
+      "id": "seriesfinder",
+      "name": "SeriesFinder",
+      "description": "Dizi bölümlerini doğrudan video bağlantılarıyla eşleştirir.",
+      "version": "0.1.0",
+      "author": "mmanonthemoon",
+      "supportedTypes": ["tv"],
+      "filename": "providers/seriesfinder.js",
+      "enabled": true,
+      "formats": ["mp4"],
+      "contentLanguage": ["en"]
+    }
+  ]
+}
